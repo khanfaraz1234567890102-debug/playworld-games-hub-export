@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://playworld-games-hub.hatchable.site/sitemap.xml

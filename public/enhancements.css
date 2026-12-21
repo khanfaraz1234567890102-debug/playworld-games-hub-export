@@ -1,0 +1,55 @@
+/* PlayWorld upgrades: original mini-game art and accessible game details. */
+.mini-art{height:168px;background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent;text-shadow:none;overflow:hidden}
+.mini-art span{display:none}
+.mini-art:after{display:none}
+.tic-art{background-image:linear-gradient(0deg,rgba(8,12,30,.12),transparent 70%),url('/images/mini-tic-tac-toe.svg')}
+.four-art{background-image:linear-gradient(0deg,rgba(8,12,30,.12),transparent 70%),url('/images/mini-four-in-a-row.svg')}
+.dice-art{background-image:linear-gradient(0deg,rgba(8,12,30,.12),transparent 70%),url('/images/mini-dice-party.svg')}
+.memory-art{background-image:linear-gradient(0deg,rgba(8,12,30,.12),transparent 70%),url('/images/mini-memory-match.svg')}
+.rps-art{background-image:linear-gradient(0deg,rgba(8,12,30,.12),transparent 70%),url('/images/mini-rock-paper-scissors.svg')}
+.guess-art{background-image:linear-gradient(0deg,rgba(8,12,30,.12),transparent 70%),url('/images/mini-number-guess.svg')}
+.browser-game-actions{display:flex;gap:8px;align-items:stretch;margin-top:auto}
+.browser-game-actions .browser-game-link{flex:1;margin-top:0}
+.browser-game-details{flex:0 0 auto;padding:10px 11px;border:1px solid #c8f16975;border-radius:8px;background:#c8f16912;color:#dff6b5;font:700 10px 'DM Sans';cursor:pointer}
+.browser-game-details:hover{background:#c8f16922;border-color:#c8f169}
+.browser-game-details:focus-visible,.game-details-close:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.game-details-dialog{width:min(700px,calc(100% - 28px));max-width:700px;max-height:88vh;padding:0;overflow:auto;border:1px solid #7d73c866;border-radius:18px;background:#11162b;color:#f8f8ff;box-shadow:0 28px 95px #000b}
+.game-details-dialog::backdrop{background:rgba(3,5,15,.78);backdrop-filter:blur(6px)}
+.game-details-panel{padding:clamp(18px,4vw,30px);background:radial-gradient(ellipse at 90% 0%,#4e328b40,transparent 38%),linear-gradient(145deg,#191f3b,#101427)}
+.game-details-header{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.game-details-header .eyebrow{margin:0}
+.game-details-close{width:36px;height:36px;border:1px solid #ffffff30;border-radius:9px;background:#ffffff0b;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.game-details-panel h2{margin:18px 0 6px;font:700 clamp(25px,5vw,34px)/1.12 'Space Grotesk';letter-spacing:-1px;overflow-wrap:anywhere}
+.game-details-intro{margin:0;color:#c5bbff;font-size:12px}
+.game-details-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0}
+.game-details-stat{padding:13px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08;display:grid;gap:5px}
+.game-details-stat strong{color:var(--lime);font:700 18px 'Space Grotesk';overflow-wrap:anywhere}
+.game-details-stat span,.game-details-label{color:#aeb5cf;font-size:10px}
+.game-details-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.game-details-fact{min-width:0;padding:12px;border:1px solid #ffffff15;border-radius:9px;background:#0b1021}
+.game-details-label{display:block;margin-bottom:6px}
+.game-details-value{display:block;color:#e6e9f6;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.game-details-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+.game-details-disclaimer{padding:12px 14px;border:1px solid #c8f16935;border-radius:9px;background:#c8f1690b;color:#cdd6bd;font-size:11px;line-height:1.7;margin:17px 0}
+.game-details-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff18;padding-top:15px;color:#9ea8c4;font-size:10px}
+.game-details-footer a{color:var(--lime);font-size:11px;font-weight:800}
+.game-details-footer a[hidden]{display:none}
+.footer-links{display:flex;align-items:center;gap:17px}
+.footer-links a{font-size:11px;color:#aeb5cf}
+.footer-links a:hover{color:var(--lime)}
+@media(max-width:620px){.mini-art{height:135px}.browser-game-actions{flex-direction:column}.browser-game-details{min-height:39px}.game-details-stats{gap:6px}.game-details-stat{padding:9px}.game-details-stat strong{font-size:15px}.game-details-facts{grid-template-columns:1fr}.game-details-footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.mini-art,.game-details-dialog{scroll-behavior:auto}}
+
+/* Phase 1: transparent price labels, backup status and link checks. */
+.browser-library-toolbar{grid-template-columns:minmax(180px,2fr) repeat(3,minmax(125px,1fr)) auto auto auto auto}
+.browser-price-free{background:#c8f1691b;color:#dff6b5;border:1px solid #c8f16955}
+.browser-price-unknown{background:#ffffff0b;color:#c5cbe0;border:1px solid #ffffff1b}
+.browser-game-art-image-missing{background-image:linear-gradient(135deg,#222b4a,#3a315f)}
+.game-details-link-check{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px solid #ffffff18;border-radius:9px;background:#0d1326}
+.game-details-link-check button{padding:9px 12px;border:1px solid #c8f16966;border-radius:8px;background:#c8f16914;color:#ddf5b7;font:700 11px 'DM Sans';cursor:pointer}
+.game-details-link-check button:disabled{opacity:.55;cursor:wait}
+.game-details-link-check span{color:#aeb5cf;font-size:11px;line-height:1.5}
+.game-details-link-check span.is-reachable{color:#c8f169}
+.game-details-link-check span.is-unreachable{color:#ffb0a9}
+@media(max-width:1000px){.browser-library-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.browser-library-toolbar{grid-template-columns:1fr 1fr}.game-details-link-check{align-items:stretch;flex-direction:column}.game-details-link-check button{min-height:40px}}
